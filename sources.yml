@@ -1,0 +1,38 @@
+# Phase 1: Source Ingestion Configuration
+# Defines external course/training URLs to be ingested by the system
+# 
+# Schema:
+#   - url: (required) External course URL
+#     title: (required) Human-readable course name
+#     source: (optional) Platform name (e.g., "Coursera", "Udemy", "Custom")
+#     audience: (optional) Target audience descriptor
+#     estimated_duration: (optional) Expected course length (e.g., "8 weeks", "20 hours")
+#   
+# Notes:
+#   - Each entry generates a stable course ID based on title
+#   - URLs must be accessible for ingestion to proceed
+#   - Failed URLs are logged and skipped without blocking other courses
+
+sources:
+  - url: "https://example.com/course/intro-to-python"
+    title: "Introduction to Python Programming"
+    source: "Example Academy"
+    audience: "Beginners"
+    estimated_duration: "6 weeks"
+
+  - url: "https://example.com/course/advanced-python"
+    title: "Advanced Python: Design Patterns"
+    source: "Example Academy"
+    audience: "Intermediate to Advanced"
+    estimated_duration: "8 weeks"
+
+  - url: "https://example.com/course/data-science-fundamentals"
+    title: "Data Science Fundamentals"
+    source: "Example Academy"
+    audience: "Intermediate"
+    estimated_duration: "10 weeks"
+
+# To add a new source:
+# 1. Add entry to sources list
+# 2. Run: python -m nexetra_atlas.phase1_ingestion --validate-sources
+# 3. Check ingestion_log.json for validation results
